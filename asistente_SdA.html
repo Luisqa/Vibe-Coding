@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛠️ Asistente LOMLOE - Generador de Situaciones de Aprendizaje</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --accent-color: #38bdf8;
+            --border-color: #334155;
+            --success-color: #4ade80;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        h1 {
+            text-align: center;
+            color: var(--accent-color);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+        .section-box {
+            background-color: #111827;
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        input[type="text"]:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .radio-option {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            transition: background 0.2s;
+        }
+        .radio-option:hover {
+            background-color: rgba(56, 189, 248, 0.08);
+            border-color: var(--accent-color);
+        }
+        .radio-option input {
+            margin-top: 4px;
+        }
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+            transition: all 0.2s;
+        }
+        button:hover {
+            background-color: #0ea5e9;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🛠️ Asistente LOMLOE</h1>
+    <div class="subtitle">Diseñador guiado de Situaciones de Aprendizaje (Ciberseguridad y Privacidad)</div>
+
+    <form id="sdaForm">
+        <div class="section-box">
+            <div class="section-title">1. Identificación y Contextualización</div>
+            
+            <label for="titulo">Título de la Situación de Aprendizaje:</label>
+            <input type="text" id="titulo" value="¿Huella Digital o Control Total? Cazadores de cookies y privacidad en la red" required>
+
+            <label for="curso">Curso / Etapa:</label>
+            <input type="text" id="curso" value="2º de Educación Secundaria Obligatoria (ESO)" readonly style="background-color: #1e293b; color: #64748b;">
+
+            <label for="temporalizacion">Temporalización:</label>
+            <input type="text" id="temporalizacion" value="5 sesiones (2 semanas)" required>
+
+            <label for="contexto">Descripción del contexto de aplicación:</label>
+            <textarea id="contexto" required>Aula de informática o carrito de portátiles del centro. Clase de 25 alumnos trabajando en parejas cooperativas con Sistema Operativo Linux y conexión a internet.</textarea>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">2. Justificación y Centro de Interés</div>
+            <label>Selecciona la justificación pedagógica / Centro de interés principal:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="justificacion" value="Desarrollo de la competencia digital, uso crítico y seguro de los medios digitales y protección de datos según la LOMLOE." checked>
+                    <span><b>Enfoque Normativo:</b> Desarrollo de la competencia digital, uso crítico y seguro de los medios digitales y protección de datos según la LOMLOE.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="justificacion" value="Aprendizaje significativo a través de la experimentación técnica real, combatiendo mitos urbanos sobre el espionaje digital.">
+                    <span><b>Enfoque Práctico:</b> Aprendizaje significativo a través de la experimentación técnica real, combatiendo mitos urbanos sobre el espionaje digital.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="justificacion" value="Fomento del pensamiento crítico frente al ecosistema del capitalismo de vigilancia y el rastreo comercial inconsciente.">
+                    <span><b>Enfoque Crítico:</b> Fomento del pensamiento crítico frente al ecosistema del capitalismo de vigilancia y el rastreo comercial inconsciente.</span>
+                </label>
+            </div>
+            <label for="justificacion_extra">Aclaraciones o adaptaciones adicionales para tu centro:</label>
+            <textarea id="justificacion_extra" placeholder="Ej: Se parte de la inquietud del alumnado sobre si los móviles escuchan en secreto sus conversaciones en el recreo..."></textarea>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">3. Concreción Curricular (LOMLOE)</div>
+            
+            <label>Competencia Específica Principal:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="competencia" value="CE.CD.1: Hacer un uso crítico, responsable y seguro de las tecnologías digitales, aplicando medidas de ciberseguridad básicas y protegiendo la identidad digital y los datos personales." checked>
+                    <span><b>CE.CD.1:</b> Uso crítico, responsable y seguro de las tecnologías, aplicando medidas de ciberseguridad y protección de datos e identidad digital.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="competencia" value="CE.CD.3: Desarrollar soluciones creativas e innovadoras a problemas digitales locales o globales mediante el diseño, la simulación o la programación de aplicaciones sencillas.">
+                    <span><b>CE.CD.3:</b> Desarrollo de soluciones creativas a problemas digitales mediante simulación o programación (Uso de scripts locales).</span>
+                </label>
+            </div>
+
+            <label>Criterio de Evaluación asociado:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="criterio" value="Crit. 1.1. Identificar y aplicar medidas básicas de protección de datos, privacidad e identidad digital al navegar por internet, reconociendo el rastro y la huella digital que se genera." checked>
+                    <span><b>Crit. 1.1:</b> Identificar y aplicar medidas básicas de protección de datos, privacidad e identidad al navegar, reconociendo la huella digital.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="criterio" value="Crit. 1.2. Analizar de manera crítica los riesgos asociados al software malicioso y las estrategias de rastreo publicitario masivo de terceros.">
+                    <span><b>Crit. 1.2:</b> Analizar críticamente riesgos de software malicioso y estrategias de rastreo publicitario masivo.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="criterio" value="Crit. 3.1. Utilizar herramientas digitales y entornos de desarrollo/simulación para verificar flujos de datos e interacción con el hardware o redes de comunicación.">
+                    <span><b>Crit. 3.1:</b> Utilizar herramientas web y consolas para verificar flujos de datos y simular respuestas del sistema.</span>
+                </label>
+            </div>
+
+            <label>Saberes Básicos Implicados:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="saberes" value="Ciudadanía e Identidad Digital: La huella digital. Cookies propias y de terceros. Mecanismos latentes de rastreo web e IP pública." checked>
+                    <span><b>Bloque A:</b> Ciudadanía e Identidad Digital (Huella digital, cookies de terceros y rastreo IP).</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="saberes" value="Ciberseguridad: Diferencia entre malware de control remoto y rastreo comercial de intereses. El entorno seguro aislado (Sandbox) de los navegadores modernos.">
+                    <span><b>Bloque B:</b> Ciberseguridad (Malware vs Rastreo comercial, aislamiento Sandbox del navegador).</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="saberes" value="Redes de Comunicación y Privacidad: Filtros de rastreo, VPNs y la estructura funcional de navegación anónima del Proyecto Onion (Tor).">
+                    <span><b>Bloque C:</b> Redes y Privacidad (Bloqueadores, redes VPN y enrutamiento anónimo Tor).</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">4. Secuenciación Didáctica y Producto Final</div>
+            
+            <label>Actividad Núcleo / Reto Experimental de Investigación:</label>
+            <div class="radio-group">
+                <label class="radio-option">
+                    <input type="radio" name="actividad" value="Práctica 'Cazadores de Cookies': Inspección técnica mediante la tecla F12 (Almacenamiento/Cookies) en ordenadores Linux de páginas de prensa real para detectar rastreadores de terceros." checked>
+                    <span><b>Práctica F12:</b> Auditar cookies de terceros en vivo en prensa digital con la consola de desarrollo en Linux.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="actividad" value="Práctica 'El Extractor Local': Ejecución y análisis de código en el archivo extractor.html para verificar qué datos confiesa el navegador (IP, pantalla, idioma) y comprobar los límites del aislamiento Sandbox.">
+                    <span><b>Práctica Extractor:</b> Usar el programa interactivo HTML para extraer huella digital y entender el Sandbox informático.</span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="actividad" value="Práctica 'Invisibilidad en la Red': Instalación de escudos, comparación de la navegación bajo VPN y estudio del cifrado por capas del Proyecto Onion (Tor).">
+                    <span><b>Práctica Escudos:</b> Probar extensiones bloqueadoras, simulación de VPN y diagramas de la red Tor.</span>
+                </label>
+            </div>
+
+            <label for="producto">Descripción del Producto Final Evaluáble:</label>
+            <input type="text" id="producto" value="Manual de Supervivencia y Camuflaje Digital en formato web local (HTML editado por ellos mismos)" required>
+        </div>
+
+        <div class="section-box">
+            <div class="section-title">5. Inclusión (DUA) e Instrumentos de Evaluación</div>
+            
+            <label>Pauta DUA priorizada para el Aula de Informática (Atención a la Diversidad):</label>
+            <select id="dua">
+                <option value="Proporcionar múltiples formas de Compromiso: Agrupamiento estructurado en parejas cooperativas mixtas ante los equipos portátiles para favorecer el apoyo mutuo, la coevaluación y disminuir la frustración técnica.">Múltiples formas de Compromiso (Parejas cooperativas, minimización de barreras técnicas)</option>
+                <option value="Proporcionar múltiples formas de Representación: Alternativas de contenido que combinan la consola de comandos visual (F12), simulaciones con software interactivo local, esquemas de red y debates abiertos en el gran grupo.">Múltiples formas de Representación (Consola visual, scripts interactivos, metáforas gráficas)</option>
+                <option value="Proporcionar múltiples formas de Acción y Expresión: Flexibilización en la entrega del producto final, permitiendo maquetar el manual en formato código HTML puro, infografía visual estructurada o presentación guiada local.">Múltiples formas de Acción y Expresión (Flexibilidad en formato de entrega: HTML, infografía o diapositivas)</option>
+            </select>
+
+            <label>Instrumento de Evaluación Principal:</label>
+            <select id="evaluacion">
+                <option value="Rúbrica analítica criterial vinculada a las evidencias del manual digital y escalas de logros obtenidas en el diario de laboratorio.">Rúbrica analítica vinculada a las evidencias del producto final</option>
+                <option value="Matriz de evaluación del desempeño práctico combinada con el Cuestionario Interactivo de 10 preguntas ('¿Hackeo o Rastreo?').">Cuestionario interactivo digital de opciones múltiples + Observación práctica</option>
+                <option value="Listas de cotejo para la coevaluación del manual entre parejas unida al porfolio técnico digital.">Co-evaluación entre parejas mediante lista de cotejo + Porfolio</option>
+            </select>
+        </div>
+
+        <div class="btn-container">
+            <button type="button" onclick="generarSdA()">DESCARGAR SITUACIÓN DE APRENDIZAJE (.TXT)</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function obtenerValorRadio(nombre) {
+        const elementos = document.getElementsByName(nombre);
+        for (const elemento of elementos) {
+            if (elemento.checked) return elemento.value;
+        }
+        return "";
+    }
+
+    function generarSdA() {
+        // Capturar datos del formulario HTML
+        const titulo = document.getElementById('titulo').value;
+        const curso = document.getElementById('curso').value;
+        const temporalizacion = document.getElementById('temporalizacion').value;
+        const contexto = document.getElementById('contexto').value;
+        
+        const justificacionBase = obtenerValorRadio('justificacion');
+        const justificacionExtra = document.getElementById('justificacion_extra').value;
+        
+        const competencia = obtenerValorRadio('competencia');
+        const criterio = obtenerValorRadio('criterio');
+        const saberes = obtenerValorRadio('saberes');
+        
+        const actividad = obtenerValorRadio('actividad');
+        const producto = document.getElementById('producto').value;
+        
+        const dua = document.getElementById('dua').value;
+        const evaluacion = document.getElementById('evaluacion').value;
+
+        // Construir la estructura del documento de texto plano
+        let textoDoc = `========================================================================\n`;
+        textoDoc += `       SITUACIÓN DE APRENDIZAJE GENERADA - FORMATO CURRICULAR LOMLOE     \n`;
+        textoDoc += `========================================================================\n\n`;
+        
+        textoDoc += `1. IDENTIFICACIÓN Y CONTEXTUALIZACIÓN\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Título de la SdA: ${titulo}\n`;
+        textoDoc += `• Curso / Etapa: ${curso}\n`;
+        textoDoc += `• Temporalización: ${temporalizacion}\n`;
+        textoDoc += `• Contexto de aplicación: ${contexto}\n\n`;
+        
+        textoDoc += `2. JUSTIFICACIÓN Y CENTRO DE INTERÉS\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Justificación base: ${justificacionBase}\n`;
+        textoDoc += `• Adaptación/Detalles del aula: ${justificacionExtra || "Sin observaciones adicionales."}\n\n`;
+        
+        textoDoc += `3. CONCRECIÓN CURRICULAR\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Competencia Específica: ${competencia}\n`;
+        textoDoc += `• Criterio de Evaluación: ${criterio}\n`;
+        textoDoc += `• Saberes Básicos: ${saberes}\n\n`;
+        
+        textoDoc += `4. SECUENCIACIÓN DIDÁCTICA Y PRODUCTO\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Actividad Central (Reto): ${actividad}\n`;
+        textoDoc += `• Producto Final Esperado: ${producto}\n\n`;
+        
+        textoDoc += `5. ATENCIÓN A LA DIVERSIDAD (MEDIDAS ORDINARIAS DUA)\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Pauta DUA seleccionada: ${dua}\n\n`;
+        
+        textoDoc += `6. VALORACIÓN DE LO APRENDIDO (EVALUACIÓN CRITERIAL)\n`;
+        textoDoc += `------------------------------------------------------------------------\n`;
+        textoDoc += `• Procedimiento e Instrumento: ${evaluacion}\n\n`;
+        
+        textoDoc += `========================================================================\n`;
+        textoDoc += `Generado el ${new Date().toLocaleDateString()} a través del Asistente Web de Ciberseguridad.`;
+
+        // Crear la descarga automática del archivo de texto plano (.txt)
+        const blob = new Blob([textoDoc], { type: 'text/plain;charset=utf-8' });
+        const enlace = document.createElement('a');
+        enlace.href = URL.createObjectURL(blob);
+        enlace.download = `SdA_${titulo.replace(/[/\\?%*:|"<>]/g, '-').substring(0, 30)}.txt`;
+        enlace.click();
+        URL.revokeObjectURL(enlace.href);
+    }
+</script>
+
+</body>
+</html>

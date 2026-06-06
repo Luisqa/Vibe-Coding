@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🕵️‍♂️ Super Extractor de Datos - Ciberseguridad 2º ESO</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; background-color: #0d1117; color: #00ff66; padding: 20px; }
+        .console { background-color: #161b22; border: 2px solid #00ff66; padding: 25px; border-radius: 8px; max-width: 750px; margin: 0 auto; box-shadow: 0 0 15px rgba(0, 255, 102, 0.2); }
+        h1 { text-align: center; color: #fff; font-size: 1.6rem; margin-bottom: 20px; text-transform: uppercase; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px; background: #0d1117; border: 1px solid #00ff66; color: #fff; border-radius: 4px; font-size: 1rem; font-family: inherit; }
+        button { padding: 12px 20px; background: #00ff66; color: #0d1117; border: none; font-weight: bold; cursor: pointer; border-radius: 4px; font-family: inherit; }
+        button:hover { background: #00cc52; }
+        .result-area { background: #0d1117; border: 1px dashed #30363d; padding: 15px; min-height: 120px; border-radius: 4px; white-space: pre-line; color: #e6edf3; line-height: 1.4; }
+        .keywords { margin-top: 15px; font-size: 0.85rem; color: #8b949e; }
+        .important { color: #ff5555; font-weight: bold; }
+        .highlight { color: #58a6ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="console">
+    <h1>🕵️‍♂️ Extractor de Huella Digital y Rastreo</h1>
+    <p style="color: #8b949e; margin-bottom: 15px;">Simula ser una cookie de terceros. Escribe qué dato quieres rastrear del usuario:</p>
+    
+    <div class="search-box">
+        <input type="text" id="userInput" placeholder="Ej: ubicacion, dispositivo, comportamiento, historial..." onkeypress="checkEnter(event)">
+        <button onclick="extraerDato()">RASTREAR</button>
+    </div>
+
+    <div class="result-area" id="output">
+        [Esperando órdenes de rastreo... Introduce una palabra clave de abajo]
+    </div>
+
+    <div class="keywords">
+        <strong>Comandos de rastreo disponibles:</strong> <br>
+        <span class="highlight">dispositivo</span> | <span class="highlight">ubicacion</span> | <span class="highlight">historial</span> | <span class="highlight">comportamiento</span> | <span class="highlight">identidad</span>
+    </div>
+</div>
+
+<script>
+    function checkEnter(event) {
+        if (event.key === "Enter") extraerDato();
+    }
+
+    async function extraerDato() {
+        const input = document.getElementById('userInput').value.toLowerCase().trim();
+        const output = document.getElementById('output');
+        
+        if (input === "") {
+            output.innerHTML = "❌ Por favor, escribe un comando de rastreo.";
+            return;
+        }
+
+        output.innerHTML = "📡 Buscando rastro en el navegador...";
+
+        setTimeout(async () => {
+            
+            // 1. DISPOSITIVO (Huella digital básica)
+            if (input === "dispositivo") {
+                const nav = navigator.userAgent;
+                const res = `${screen.width}x${screen.height}`;
+                const lang = navigator.language;
+                output.innerHTML = `💻 <span class="highlight">DATOS DEL DISPOSITIVO DETECTADOS:</span>\n
+                • <b>Navegador y S.O:</b> ${nav}
+                • <b>Pantalla:</b> ${res}
+                • <b>Idioma del teclado:</b> ${lang}\n
+                <b>¿Cómo lo usa la cookie?</b> Sabe exactamente qué tipo de máquina usas para reconocerte si vuelves a entrar, sin necesidad de saber tu nombre real.`;
+            }
+            
+            // 2. UBICACIÓN (Mediante IP)
+            else if (input === "ubicacion" || input === "ubicación" || input === "ip") {
+                try {
+                    const response = await fetch('https://api.ipify.org?format=json');
+                    const data = await response.json();
+                    output.innerHTML = `📍 <span class="highlight">RASTREO DE UBICACIÓN POR IP:</span>\n
+                    • <b>Tu IP Pública actual es:</b> <span class="important">${data.ip}</span>\n
+                    <b>¿Cómo lo usa la cookie?</b> Las empresas meten esta IP en una base de datos geográfica y obtienen tu país, tu comunidad autónoma y tu ciudad. Por eso los anuncios que te salen son de tiendas cercanas a ti.`;
+                } catch (error) {
+                    output.innerHTML = "❌ Error al conectar con el satélite de IPs. Verifica tu conexión.";
+                }
+            }
+            
+            // 3. HISTORIAL DE NAVEGACIÓN (Simulación pedagógica)
+            else if (input === "historial") {
+                output.innerHTML = `⏱️ <span class="highlight">SIMULACIÓN DE HISTORIAL (Rastro de migas):</span>\n
+                • <b>Web anterior (Referrer):</b> ${document.referrer || "Entrada directa / Nueva pestaña"}
+                • <b>Hora de actividad:</b> ${new Date().toLocaleTimeString()}\n
+                <b>¿Cómo lo usa la cookie?</b> Por seguridad, una cookie no puede leer el historial general de tu navegador (lo que buscas en otras pestañas privadas). <span class="important">¡Pero ojo!</span> Si la misma empresa de publicidad está en 100 webs distintas, irá sumando en su libreta cada una de las 100 webs que visites. Sabe tu historial dentro de su "red".`;
+            }
+            
+            // 4. COMPORTAMIENTO (Intereses)
+            else if (input === "comportamiento") {
+                output.innerHTML = `🛍️ <span class="highlight">ANÁLISIS DE INTERESES (Perfil comercial):</span>\n
+                • <b>Tiempo en esta página:</b> Evaluando interés...
+                • <b>Clicks detectados:</b> Registrando coordenadas de pantalla...
+                • <b>Etiqueta asignada:</b> "Estudiante_Tecnologia_2ESO"\n
+                <b>¿Cómo lo usa la cookie?</b> Mide si te quedas mucho tiempo leyendo algo. Si pasas 10 minutos leyendo sobre "motos", la cookie guarda ese interés. Al cambiar de web, el servidor leerá esa etiqueta y te pondrá anuncios de motos.`;
+            }
+            
+            // 5. IDENTIDAD CRUZADA
+            else if (input === "identidad" || input === "quien soy") {
+                output.innerHTML = `👤 <span class="highlight">IDENTIDAD CRUZADA (¿Quién eres?):</span>\n
+                • <b>Estado:</b> <span class="important">Buscando sesiones activas de Google/Facebook...</span>\n
+                <b>¿Cómo lo usa la cookie?</b> Si estás logueado en tu cuenta de Gmail, Instagram o TikTok en este navegador, las cookies de esas plataformas que estén integradas en otras webs pueden vincular de forma invisible tu historial de visitas con tu foto, tu correo real y tu nombre de perfil.`;
+            }
+            
+            // Comando no reconocido
+            else {
+                output.innerHTML = `❌ Comando "${input}" no reconocido.\nPrueba con los comandos de la lista de abajo para ver cómo te rastrean las cookies.`;
+            }
+
+        }, 500);
+    }
+</script>
+
+</body>
+</html>
